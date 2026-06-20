@@ -18,7 +18,7 @@ class HomeScreen extends StatelessWidget{
               Icon(
                 Icons.nightlight,
                 size: 100,
-                color: AppColors.yellow,
+                color: AppColors.funny,
               ),
               SizedBox(height: 20),
               Text(

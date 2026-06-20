@@ -7,23 +7,30 @@ class AppStyles {
   static const TextStyle titleLarge = TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.bold,
-    color: AppColors.white,
+    color: AppColors.darkText,
   );
 
   static const TextStyle titleMedium = TextStyle(
     fontSize: 24,
     fontWeight: FontWeight.bold,
-    color: AppColors.white,
+    color: AppColors.darkText,
   );
 
   static const TextStyle body = TextStyle(
     fontSize: 16,
-    color: AppColors.white,
+    color: AppColors.darkText,
   );
 
   static const TextStyle subtitle = TextStyle(
     fontSize: 16,
-    color: AppColors.grey,
+    color: AppColors.lightText,
+    fontStyle: FontStyle.italic,
+  );
+
+  static const TextStyle dreamTitle = TextStyle(
+    fontSize: 16,
+    color: AppColors.darkText,
+    fontWeight: FontWeight.bold,
   );
 
   // decorations

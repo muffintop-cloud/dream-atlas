@@ -29,7 +29,7 @@ class _MainShellState extends State<MainShell> {
         data: Theme.of(context).copyWith(canvasColor: AppColors.card),
         child: BottomNavigationBar(
           selectedItemColor: AppColors.primary,
-          unselectedItemColor: const Color.fromARGB(255, 121, 108, 173),
+          unselectedItemColor: AppColors.grey,
           currentIndex: selectedIndex,
           onTap: (index) {
             setState(() {
