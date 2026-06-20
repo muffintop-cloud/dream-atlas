@@ -1,3 +1,4 @@
+import 'package:dream_atlas/screens/main_shell.dart';
 import 'package:dream_atlas/services/hive_service.dart';
 import 'package:dream_atlas/styles/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -18,12 +19,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      home: Scaffold(
-        appBar: AppBar(title: const Text("Dream Atlas"),
-        ),
-        body: const Center(child: Text("Hello"),
-        ),
-      ),
+      home: const MainShell(),
     );
   }
 }
