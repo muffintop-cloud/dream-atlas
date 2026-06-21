@@ -27,4 +27,9 @@ class DreamNotifier extends Notifier<List<Dream>> {
     box.deleteAt(index);
     refresh();
   }
+
+  void updateDream(int index, Dream updatedDream) {
+    box.putAt(index, updatedDream);
+    refresh();
+  }
 }

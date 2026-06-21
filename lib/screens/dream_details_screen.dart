@@ -1,3 +1,4 @@
+import 'package:dream_atlas/screens/edit_dream_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -34,6 +35,11 @@ class DreamDetailsScreen extends ConsumerWidget {
             color: AppColors.card,
             icon: Icon(Icons.more_vert, color: AppColors.darkText),
             onSelected: (value) {
+              if (value == 'edit') {
+                Navigator.push(context, MaterialPageRoute(
+                  builder: (_) => EditDreamScreen(dream: dream, index: index),
+                ));
+              }
               if (value == 'delete') {
                 ref.read(dreamProvider.notifier).deleteDream(index);
                 Navigator.pop(context);
@@ -41,7 +47,10 @@ class DreamDetailsScreen extends ConsumerWidget {
             },
             itemBuilder: (context) {
               return [
-                
+                PopupMenuItem(
+                  value: 'edit',
+                  child: Text('Edit dream', style: AppStyles.body)
+                ),
                 PopupMenuItem(
                   value: 'delete',
                   child: Text('Delete dream', style: AppStyles.body)
