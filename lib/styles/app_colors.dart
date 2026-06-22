@@ -16,8 +16,12 @@ class AppColors {
   static const Color scary = Color(0xFFFF9AA2);
   static const Color sad = Color(0xFFAEC6FF);
   static const Color funny = Color(0xFFFFE699);
+  static const Color neutral = Color(0xFFEF92DB);
 
   static const Color deleteRed = Color(0xFFFFA3B1);
+
+  static const Color yellow = Color(0xFFFFD54F);
+  static const Color nightSky = Color(0xFF161B33);
 }
 
 // yellow: 0xFFFFD54F
