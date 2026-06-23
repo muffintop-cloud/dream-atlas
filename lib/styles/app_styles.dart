@@ -16,6 +16,12 @@ class AppStyles {
     color: AppColors.darkText,
   );
 
+  static const TextStyle labelBold = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.bold,
+    color: AppColors.darkText,
+  );
+
   static const TextStyle body = TextStyle(
     fontSize: 16,
     color: AppColors.darkText,
@@ -25,6 +31,11 @@ class AppStyles {
     fontSize: 16,
     color: AppColors.lightText,
     fontStyle: FontStyle.italic,
+  );
+
+  static const TextStyle small = TextStyle(
+    fontSize: 13,
+    color: AppColors.lightText,
   );
 
   static const TextStyle dreamTitle = TextStyle(

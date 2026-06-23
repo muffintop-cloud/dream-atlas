@@ -23,7 +23,7 @@ class NightSky extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      height: 260,
+      height: 150,
       decoration: AppStyles.skyDecoration,
       clipBehavior: Clip.antiAlias,
       child: LayoutBuilder(

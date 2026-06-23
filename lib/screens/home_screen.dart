@@ -1,5 +1,6 @@
 import 'package:dream_atlas/providers/dream_provider.dart';
 import 'package:dream_atlas/screens/add_dream_screen.dart';
+import 'package:dream_atlas/widgets/home_stats_row.dart';
 import 'package:dream_atlas/widgets/night_sky.dart';
 import 'package:flutter/material.dart';
 import 'package:dream_atlas/styles/app_styles.dart';
@@ -36,12 +37,16 @@ class HomeScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // night sky display
+              NightSky(dreams: dreams),
+              const SizedBox(height: 20),
+              
               // greeting
               Text(_greeting(), style: AppStyles.titleLarge),
               const SizedBox(height: 20),
 
-              // night sky display
-              NightSky(dreams: dreams),
+              // stats row
+              HomeStatsRow(dreams: dreams),
               const SizedBox(height: 24),
 
               // quick add button
@@ -54,8 +59,12 @@ class HomeScreen extends ConsumerWidget {
                       MaterialPageRoute(builder: (_) => const AddDreamScreen()),
                     );
                   },
-                  icon: const Icon(Icons.add),
-                  label: const Text('Log a new dream'),
+                  icon: const Icon(Icons.add, color: Colors.white),
+                  label: Text(
+                    'New dream',
+                    style: AppStyles.body.copyWith(color: Colors.white),
+                  ),
+                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.secondary)
                 ),
               ),
             ],
