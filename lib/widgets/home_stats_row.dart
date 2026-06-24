@@ -58,7 +58,7 @@ class HomeStatsRow extends StatelessWidget {
         Expanded(
           child: _StatCard(
             icon: Icons.calendar_month,
-            label: 'dreams this month',
+            label: 'this month',
             value: thisMonth.toString(),
           ),
         ),
@@ -88,7 +88,7 @@ class _StatCard extends StatelessWidget {
         children: [
           Icon(icon, color: AppColors.primary, size: 22),
           const SizedBox(height: 10),
-          Text(value, style: AppStyles.labelBold),
+          Text(value, style: AppStyles.titleMedium),
           const SizedBox(height: 2),
           Text(label, style: AppStyles.small)
         ],

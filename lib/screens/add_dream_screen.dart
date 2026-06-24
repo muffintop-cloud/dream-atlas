@@ -20,6 +20,7 @@ class _AddDreamScreenState extends ConsumerState<AddDreamScreen> {
   final descriptionController = TextEditingController();
   final keywordsController = TextEditingController();
   String selectedMood = 'Happy';
+  DateTime selectedDate = DateTime.now(); // defaults to today
   final random = Random();
 
   @override
@@ -31,16 +32,22 @@ class _AddDreamScreenState extends ConsumerState<AddDreamScreen> {
         descriptionController: descriptionController,
         keywordsController: keywordsController,
         selectedMood: selectedMood,
+        selectedDate: selectedDate,
         onMoodChanged: (value) {
           setState(() {
             selectedMood = value!;
+          });
+        },
+        onDateChanged: (value) {
+          setState(() {
+            selectedDate = value;
           });
         },
         onSave: () {
           final dream = Dream(
             title: titleController.text,
             description: descriptionController.text,
-            date: DateTime.now(),
+            date: selectedDate,
             keywords: keywordsController.text.split(',').map((e) => e.trim()).toList(),
             mood: selectedMood,
             x: random.nextDouble(),

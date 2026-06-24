@@ -22,6 +22,15 @@ class AppColors {
 
   static const Color yellow = Color(0xFFFFD54F);
   static const Color nightSky = Color(0xFF161B33);
+
+  static const List<Color> avatarColors = [
+    Color(0xFF563CD7),
+    Color(0xFFD5308D),
+    Color(0xFFFF9AA2),
+    Color(0xFFAEC6FF),
+    Color(0xFFFFD6A5),
+    Color(0xFF6FCF97),
+  ];
 }
 
 // yellow: 0xFFFFD54F

@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:dream_atlas/styles/app_colors.dart';
 import 'package:dream_atlas/styles/app_styles.dart';
+import 'package:intl/intl.dart';
 
 class DreamForm extends StatelessWidget {
   final TextEditingController titleController;
   final TextEditingController descriptionController;
   final TextEditingController keywordsController;
   final String selectedMood;
+  final DateTime selectedDate;
   
   final Function(String?) onMoodChanged;
+  final Function(DateTime) onDateChanged; 
 
   final VoidCallback onSave;
 
@@ -18,9 +21,25 @@ class DreamForm extends StatelessWidget {
     required this.descriptionController,
     required this.keywordsController,
     required this.selectedMood,
+    required this.selectedDate,
     required this.onMoodChanged,
+    required this.onDateChanged,
     required this.onSave,
   });
+
+  // date picker
+  Future<void> _pickDate(BuildContext context) async {
+    final pickedDate = await showDatePicker(
+      context: context,
+      initialDate: selectedDate,
+      firstDate: DateTime(2000),
+      lastDate: DateTime.now(), // user cant pick a future date
+    );
+
+    if (pickedDate != null) {
+      onDateChanged(pickedDate);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +55,27 @@ class DreamForm extends StatelessWidget {
               style: AppStyles.body,
               decoration: const InputDecoration(
                 labelText: 'Title'
+              ),
+            ),
+            const SizedBox(height: 20),
+
+            // date picker
+            GestureDetector(
+              onTap: () => _pickDate(context),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                decoration: AppStyles.cardDecoration,
+                child: Row(
+                  children: [
+                    Icon(Icons.calendar_today, color: AppColors.primary, size: 20),
+                    const SizedBox(width: 12),
+                    Text(
+                      DateFormat('dd.MM.yyyy').format(selectedDate),
+                      style: AppStyles.body,
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 20),

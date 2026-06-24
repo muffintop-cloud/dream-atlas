@@ -22,6 +22,7 @@ class _EditDreamScreenState extends ConsumerState<EditDreamScreen> {
   late TextEditingController descriptionController;
   late TextEditingController keywordsController;
   late String selectedMood;
+  late DateTime selectedDate;
 
   @override
   void initState() {
@@ -31,6 +32,7 @@ class _EditDreamScreenState extends ConsumerState<EditDreamScreen> {
     descriptionController = TextEditingController(text: widget.dream.description);
     keywordsController = TextEditingController(text: widget.dream.keywords.join(','));
     selectedMood = widget.dream.mood;
+    selectedDate = widget.dream.date;
   }
 
   @override
@@ -42,16 +44,22 @@ class _EditDreamScreenState extends ConsumerState<EditDreamScreen> {
         descriptionController: descriptionController,
         keywordsController: keywordsController,
         selectedMood: selectedMood,
+        selectedDate: selectedDate,
         onMoodChanged: (value) {
           setState(() {
             selectedMood = value!;
+          });
+        },
+        onDateChanged: (value) {
+          setState(() {
+            selectedDate = value;
           });
         },
         onSave: () {
           final updatedDream = Dream(
             title: titleController.text,
             description: descriptionController.text,
-            date: widget.dream.date,
+            date: selectedDate,
             keywords: keywordsController.text.split(',').map((e) => e.trim()).toList(),
             mood: selectedMood,
             x: widget.dream.x,
