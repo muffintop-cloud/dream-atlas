@@ -49,16 +49,14 @@ class HomeStatsRow extends StatelessWidget {
       children: [
         Expanded(
           child: _StatCard(
-            icon: Icons.local_fire_department, 
-            label: 'day streak', 
+            label: 'day \nstreak', 
             value: streak.toString(),
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
           child: _StatCard(
-            icon: Icons.calendar_month,
-            label: 'this month',
+            label: 'dreams \nthis month',
             value: thisMonth.toString(),
           ),
         ),
@@ -68,12 +66,10 @@ class HomeStatsRow extends StatelessWidget {
 }
 
 class _StatCard extends StatelessWidget {
-  final IconData icon;
   final String label;
   final String value;
 
   const _StatCard({
-    required this.icon,
     required this.label,
     required this.value,
   });
@@ -86,11 +82,11 @@ class _StatCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(icon, color: AppColors.primary, size: 22),
+          const SizedBox(height: 5),
+          Text(value, style: AppStyles.titleLarge),
           const SizedBox(height: 10),
-          Text(value, style: AppStyles.titleMedium),
-          const SizedBox(height: 2),
-          Text(label, style: AppStyles.small)
+          Text(label, textAlign: TextAlign.center, style: AppStyles.body.copyWith(color: AppColors.darkText, fontWeight: FontWeight.w500)),
+          const SizedBox(height: 10),
         ],
       ),
     );

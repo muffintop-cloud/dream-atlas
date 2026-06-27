@@ -46,13 +46,15 @@ class AppStyles {
 
   // decorations
   static BoxDecoration cardDecoration = BoxDecoration(
-    color: AppColors.card,
-    borderRadius: BorderRadius.circular(8),
+    color: AppColors.card.withValues(alpha: 0.49),
+    borderRadius: BorderRadius.circular(5),
+    border: Border.all(color: AppColors.nightSky, width: 1.5)
   );
 
   static BoxDecoration skyDecoration = BoxDecoration(
     color: AppColors.nightSky,
     borderRadius: BorderRadius.circular(5),
+    border: Border.all(color: AppColors.nightSky, width: 1.5)
   );
 }
 

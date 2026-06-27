@@ -21,7 +21,7 @@ class MostRecurringKeyword extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.repeat, color: AppColors.primary, size: 20),
+              Icon(Icons.repeat, color: AppColors.nightSky, size: 20),
               const SizedBox(width: 8),
               Text('Most recurring keyword', style: AppStyles.labelBold),
             ],

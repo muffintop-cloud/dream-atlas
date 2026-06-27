@@ -48,6 +48,9 @@ dependencies:
   # date formatting
   intl: ^0.20.2
 
+  # font
+  google_fonts: ^8.0.2
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

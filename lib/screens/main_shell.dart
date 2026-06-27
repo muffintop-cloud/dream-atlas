@@ -26,10 +26,10 @@ class _MainShellState extends State<MainShell> {
     return Scaffold(
       body: screens[selectedIndex],
       bottomNavigationBar: Theme(
-        data: Theme.of(context).copyWith(canvasColor: AppColors.card),
+        data: Theme.of(context).copyWith(canvasColor: AppColors.nightSky),
         child: BottomNavigationBar(
-          selectedItemColor: AppColors.primary,
-          unselectedItemColor: AppColors.grey,
+          selectedItemColor: AppColors.funny,
+          unselectedItemColor: AppColors.background,
           currentIndex: selectedIndex,
           onTap: (index) {
             setState(() {
@@ -37,7 +37,7 @@ class _MainShellState extends State<MainShell> {
             });
           },
           items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.nightlight), label: 'Sky'),
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
             BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: 'Journal'),
             BottomNavigationBarItem(icon: Icon(Icons.bar_chart), label: 'Insights'),
             BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),

@@ -1,3 +1,4 @@
+import 'package:dream_atlas/styles/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dream_atlas/providers/dream_provider.dart';
@@ -19,17 +20,37 @@ class JournalScreen extends ConsumerWidget {
     sortedDreams.sort((a, b) => b.date.compareTo(a.date)); // newest first
 
     return Scaffold(
-      body: dreams.isEmpty
-          ? Center(child: Text('No dreams yet.', style: AppStyles.body))
-          : ListView.builder(
-              itemCount: sortedDreams.length,
-              itemBuilder: (context, index) {
-                final dream = sortedDreams[index]; // sortedDreams: display only
-                final dreamIndex = dreams.indexOf(dream); // dreamIndex: real position of a dream in hive
-                return DreamTile(dream: dream, index: dreamIndex);
-              },
-            ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20,20,20,20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // title
+              Text('Dreams', style: AppStyles.titleMedium),
+              const SizedBox(height: 24),
+              Expanded(
+                child: dreams.isEmpty
+                    ? Center(child: Text('No dreams yet.', style: AppStyles.body))
+                    : ListView.builder(
+                        itemCount: sortedDreams.length,
+                        itemBuilder: (context, index) {
+                          final dream = sortedDreams[index]; // sortedDreams: display only
+                          final dreamIndex = dreams.indexOf(dream); // dreamIndex: real position of a dream in hive
+                          return DreamTile(dream: dream, index: dreamIndex);
+                        },
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
       floatingActionButton: FloatingActionButton(
+        backgroundColor: AppColors.happy,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: BorderSide(color: AppColors.nightSky, width: 1.5)
+        ),
         onPressed: () {
           Navigator.push(
             context,
@@ -40,7 +61,7 @@ class JournalScreen extends ConsumerWidget {
             ),
           );
         },
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.add, color: AppColors.white),
       ),
     );
   }

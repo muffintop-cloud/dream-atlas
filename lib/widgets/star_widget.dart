@@ -24,7 +24,7 @@ class DreamStar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final starColor = moodColor(dream.mood);
+    final starColor = AppColors.funny;
 
     return GestureDetector(
       onTap: onTap,

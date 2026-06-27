@@ -2,6 +2,7 @@ import 'package:dream_atlas/providers/dream_provider.dart';
 import 'package:dream_atlas/screens/add_dream_screen.dart';
 import 'package:dream_atlas/widgets/home_stats_row.dart';
 import 'package:dream_atlas/widgets/night_sky.dart';
+import 'package:dream_atlas/widgets/sleep_card.dart';
 import 'package:flutter/material.dart';
 import 'package:dream_atlas/styles/app_styles.dart';
 import 'package:dream_atlas/styles/app_colors.dart';
@@ -37,17 +38,13 @@ class HomeScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // night sky display
-              NightSky(dreams: dreams),
-              const SizedBox(height: 20),
-              
               // greeting
               Text(_greeting(), style: AppStyles.titleLarge),
               const SizedBox(height: 20),
 
-              // stats row
-              HomeStatsRow(dreams: dreams),
-              const SizedBox(height: 24),
+              // night sky display
+              NightSky(dreams: dreams),
+              const SizedBox(height: 20),
 
               // quick add button
               SizedBox(
@@ -64,9 +61,28 @@ class HomeScreen extends ConsumerWidget {
                     'New dream',
                     style: AppStyles.body.copyWith(color: Colors.white),
                   ),
-                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.secondary)
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.secondary,
+                    padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 20,),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      side: BorderSide(
+                        color: AppColors.nightSky,
+                        width: 1.5,
+                      ),
+                    ),
+                  ),
                 ),
               ),
+              const SizedBox(height: 20),
+
+              // stats row
+              HomeStatsRow(dreams: dreams),
+              const SizedBox(height: 24),
+
+              // log sleep
+              const SleepCard(),
+              const SizedBox(height: 20),
             ],
           ),
         ),

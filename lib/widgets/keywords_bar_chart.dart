@@ -85,7 +85,7 @@ class KeywordsBarChart extends StatelessWidget {
                       barRods: [
                         BarChartRodData(
                           toY: keyword.count.toDouble(),
-                          color: AppColors.secondary,
+                          color: AppColors.nightSky,
                           width: 22,
                           borderRadius: BorderRadius.circular(2),
                         ),

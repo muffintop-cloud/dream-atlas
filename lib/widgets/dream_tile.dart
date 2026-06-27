@@ -18,12 +18,8 @@ class DreamTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-
-      // space around each tile
-      margin: const EdgeInsets.symmetric(
-        horizontal: 16, vertical: 8
-      ),
       decoration: AppStyles.cardDecoration,
+      margin: const EdgeInsets.only(bottom: 12),
 
       child: ListTile(
         onTap: () {
@@ -36,7 +32,7 @@ class DreamTile extends StatelessWidget {
             ),
           );
         },
-        leading: Icon(Icons.auto_stories, color: AppColors.secondary, size: 22),
+        leading: Icon(Icons.auto_stories, color: AppColors.nightSky, size: 22),
         title: Text(dream.title, style: AppStyles.dreamTitle),
         subtitle: Row(
           children: [

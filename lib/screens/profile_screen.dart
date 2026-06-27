@@ -1,6 +1,10 @@
 import 'package:dream_atlas/providers/profile_provider.dart';
+import 'package:dream_atlas/providers/sleep_provider.dart';
 import 'package:dream_atlas/utils/mood_line.dart';
+import 'package:dream_atlas/utils/sleep_data.dart';
+import 'package:dream_atlas/utils/streak_data.dart';
 import 'package:dream_atlas/widgets/avatar_circle.dart';
+import 'package:dream_atlas/widgets/edit_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dream_atlas/providers/dream_provider.dart';
@@ -14,25 +18,12 @@ class ProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final dreams = ref.watch(dreamProvider); // get all dreams
     final profile = ref.watch(profileProvider); // get saved profile
+    final sleepEntries = ref.watch(sleepProvider);
 
     int totalDreams = dreams.length; // count total number of dreams
-    int longestDreamLength = 0; // used to find longest dream
-    int totalCharacters = 0; // used to calculate avg length
-
-    for (var dream in dreams) {
-      int currentLength = dream.description.length;
-      totalCharacters += currentLength;
-
-      if (currentLength > longestDreamLength) {
-        longestDreamLength = currentLength;
-      }
-    }
-
-    double averageLength = 0;
-
-    if (dreams.isNotEmpty) {
-      averageLength = totalCharacters / dreams.length;
-    }
+     
+    final streak = longestStreak(dreams);
+    final avgSleep = averageSleepHours(sleepEntries);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -58,6 +49,15 @@ class ProfileScreen extends ConsumerWidget {
                     const SizedBox(height: 4),
                     Text(moodLine(dreams), style: AppStyles.subtitle),
                     const SizedBox(height: 14),
+
+                    TextButton.icon(
+                      onPressed: () {
+                        showEditProfile(context, profile);
+                      },
+                      icon: const Icon(Icons.edit, size: 18),
+                      label: const Text('Edit Profile'),
+                      style: TextButton.styleFrom(foregroundColor: AppColors.nightSky),
+                    ),
                   ],
                 ),
               ),
@@ -79,7 +79,7 @@ class ProfileScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 10),
 
-              // card: longest dream
+              // card: longest streak
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -87,10 +87,10 @@ class ProfileScreen extends ConsumerWidget {
 
                 child: Column(
                   children: [
-                    Text('Longest Dream', style: AppStyles.subtitle),
+                    Text('Longest Streak', style: AppStyles.subtitle),
                     const SizedBox(height: 10),
                     Text(
-                      '$longestDreamLength characters',
+                      streak == 1 ? '1 day' : '$streak days',
                       style: AppStyles.body,
                     ),
                   ],
@@ -98,7 +98,7 @@ class ProfileScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 10),
 
-              // card: average dream length
+              // card: average sleep length
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -106,10 +106,12 @@ class ProfileScreen extends ConsumerWidget {
 
                 child: Column(
                   children: [
-                    Text('Average Dream Length', style: AppStyles.subtitle),
+                    Text('Average Sleep Length', style: AppStyles.subtitle),
                     const SizedBox(height: 10),
                     Text(
-                      averageLength.toStringAsFixed(0),
+                      sleepEntries.isEmpty
+                        ? 'No sleep logged yet'
+                        : '${formatHours(avgSleep)} hours',
                       style: AppStyles.body,
                     ),
                   ],
